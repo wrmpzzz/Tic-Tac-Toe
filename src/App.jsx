@@ -7,6 +7,14 @@ const TURNS = {
 
 const board = Array(9).fill(null)
 
+const Square = ({ children, updateBoard, index }) => {
+  return (
+      <div className="square" onClick={updateBoard} index={index}>
+        {children}
+      </div>
+    )
+  }
+
 function App() {
   return (
     <>
@@ -14,9 +22,9 @@ function App() {
         <h1>Tic Tac Toe</h1>
         <section className="game">
           {board.map((_, index) => (
-            <div key={index} className="square">
+            <Square key={index} index={index} updateBoard={() => {}}>
               {index}
-            </div>
+            </Square>
           ))}
         </section>
       </main>
