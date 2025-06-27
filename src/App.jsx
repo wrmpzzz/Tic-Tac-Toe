@@ -6,17 +6,22 @@ const TURNS = {
   O: 'o'
 }
 
-const Square = ({ children, updateBoard, index }) => {
+const Square = ({ children, isSelected, updateBoard, index }) => {
+
+  const className = `square ${isSelected ? 'is-selected' : ''}`
+
   return (
-    <div className="square" onClick={updateBoard} index={index}>
+    <div className={className} index={index}>
       {children}
     </div>
   )
 }
 
+
 function App() {
 
   const [board, setBoard] = useState(Array(9).fill(null))
+  const [turn, setTurn] = useState(TURNS.X)
 
   return (
     <>
@@ -24,10 +29,19 @@ function App() {
         <h1>Tic Tac Toe</h1>
         <section className="game">
           {board.map((_, index) => (
-            <Square key={index} index={index} updateBoard={() => { }}>
-              {index}
+            <Square key={index} index={index} >
             </Square>
           ))}
+        </section>
+
+        <section className='turn'>
+          <Square isSelected={turn === TURNS.X}>
+            {TURNS.X}
+          </Square>
+
+          <Square isSelected={turn === TURNS.O}>
+            {TURNS.O}
+          </Square>
         </section>
       </main>
     </>
