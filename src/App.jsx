@@ -29,12 +29,16 @@ function App() {
 
   const updateBoard = (index) => {
     if (board[index]) return;
-    const newBoard = [...board]
-    newBoard[index] = turn
-    setBoard(newBoard)
+    const newBoard = [...board];
+    
+    // spread operator to create a new array
+    // rest operator to add the new value to the array
+
+    newBoard[index] = turn;
+    setBoard(newBoard);
 
     const newTurn = turn === TURNS.X ? TURNS.O : TURNS.X;
-    setTurn(newTurn)
+    setTurn(newTurn);
   }
 
   return (
@@ -47,7 +51,7 @@ function App() {
               key={index}
               index={index}
               updateBoard={updateBoard}>
-                  {square}
+              {square}
             </Square>
           ))}
         </section>
