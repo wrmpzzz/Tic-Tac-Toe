@@ -1,25 +1,20 @@
 import { useState } from 'react'
-import './App.css'
 import confetti from 'canvas-confetti'
-import { TURNS, WINNER_COMBOS } from './const'
+
 import { Square } from './assets/components/Square'
+import { TURNS } from './const'
+import { checkEndGame, checkWinner } from './assets/logic/boad'
+import { WinnerModal } from './assets/components/WinnerModal'
 
 
 function App() {
 
-  const [board, setBoard] = useState(Array(9).fill(null))
+  const [board, setBoard] = useState(() => {
+    const boardFromStorage = window.localStorage.getItem('board')
+    return boardFromStorage ? JSON.parse(boardFromStorage) : Array(9).fill(null);
+  });
   const [turn, setTurn] = useState(TURNS.X)
   const [winner, setWinner] = useState(null)
-
-  const checkWinner = (boardToCheck) => {
-    for (const combo of WINNER_COMBOS) {
-      const [a, b, c] = combo;
-      if (boardToCheck[a] && boardToCheck[a] === boardToCheck[b] && boardToCheck[a] === boardToCheck[c]) {
-        return boardToCheck[a];
-      }
-    }
-    return null;
-  }
 
   const resetGame = () => {
     setBoard(Array(9).fill(null));
@@ -30,9 +25,11 @@ function App() {
   const updateBoard = (index) => {
     if (board[index] || winner) return;
     const newBoard = [...board];
-
     // spread operator to create a new array
     // rest operator to add the new value to the array
+    window.localStorage.setItem('turn', turn);
+    window.localStorage.setItem('board', JSON.stringify(newBoard));
+
     newBoard[index] = turn;
     setBoard(newBoard);
 
@@ -46,7 +43,7 @@ function App() {
         { particleCount: 100, spread: 70, origin: { y: 0.6 } }
       )
     }
-    else if (newBoard.every(square => square !== null)) {
+    else if (checkEndGame(newBoard)) {
       setWinner(false); // It's a draw
     }
   }
@@ -76,26 +73,7 @@ function App() {
           </Square>
         </section>
 
-        {
-          winner !== null && (
-            <section className='winner'>
-              <div className='text'>
-                <h2>
-                  {winner === false ? 'Empate' : 'Gano:'} 
-                </h2>
-                <header className='win'>
-                  {winner && <Square>{winner}</Square>}
-                </header>
-
-                <footer>
-                  <button className='btn' onClick={resetGame}>
-                    Reset game
-                  </button>
-                </footer>
-              </div>
-            </section>
-          )
-        }
+        <WinnerModal winner={winner} resetGame={resetGame} />
       </main>
     </>
   );
