@@ -1,36 +1,8 @@
 import { useState } from 'react'
 import './App.css'
-
-const TURNS = {
-  X: 'x',
-  O: 'o'
-}
-
-const Square = ({ children, isSelected, updateBoard, index }) => {
-
-  const className = `square ${isSelected ? 'is-selected' : ''}`
-
-  const handleClick = () => {
-    updateBoard(index)
-  }
-
-  return (
-    <div onClick={handleClick} className={className} index={index}>
-      {children}
-    </div>
-  )
-}
-
-const WINNER_COMBOS = [
-  [0, 1, 2],
-  [3, 4, 5],
-  [6, 7, 8],
-  [0, 3, 6],
-  [1, 4, 7],
-  [2, 5, 8],
-  [0, 4, 8],
-  [2, 4, 6]
-]
+import confetti from 'canvas-confetti'
+import { TURNS, WINNER_COMBOS } from './const'
+import { Square } from './assets/components/Square'
 
 
 function App() {
@@ -49,6 +21,12 @@ function App() {
     return null;
   }
 
+  const resetGame = () => {
+    setBoard(Array(9).fill(null));
+    setTurn(TURNS.X);
+    setWinner(null);
+  }
+
   const updateBoard = (index) => {
     if (board[index] || winner) return;
     const newBoard = [...board];
@@ -64,6 +42,12 @@ function App() {
     const newWinner = checkWinner(newBoard);
     if (newWinner) {
       setWinner(newWinner);
+      confetti(
+        { particleCount: 100, spread: 70, origin: { y: 0.6 } }
+      )
+    }
+    else if (newBoard.every(square => square !== null)) {
+      setWinner(false); // It's a draw
     }
   }
 
@@ -104,7 +88,7 @@ function App() {
                 </header>
 
                 <footer>
-                  <button>
+                  <button className='btn' onClick={resetGame}>
                     Reset game
                   </button>
                 </footer>
