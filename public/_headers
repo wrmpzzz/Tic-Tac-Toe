@@ -1,0 +1,16 @@
+# MIME Types para archivos JavaScript
+/*.js
+  Content-Type: application/javascript
+
+/*.mjs
+  Content-Type: application/javascript
+
+# CSS
+/*.css
+  Content-Type: text/css
+
+# Seguridad básica
+/*
+  X-Content-Type-Options: nosniff
+  X-Frame-Options: DENY
+  X-XSS-Protection: 1; mode=block
